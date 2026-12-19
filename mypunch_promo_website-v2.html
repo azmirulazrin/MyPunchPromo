@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPunch — Sistem Kehadiran GPS, Cuti & Gaji Pintar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070b14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Blobs */
+        .glow-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 14s ease-in-out infinite alternate;
+        }
+        .blob-1 {
+            width: 420px; height: 420px;
+            background: #2563eb;
+            top: -100px; left: -100px;
+        }
+        .blob-2 {
+            width: 380px; height: 380px;
+            background: #0d9488;
+            bottom: 10%; right: -100px;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 300px; height: 300px;
+            background: #4f46e5;
+            top: 45%; left: 30%;
+            opacity: 0.22;
+            animation-delay: -9s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #34d399, #818cf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Pricing Highlight Card */
+        .pricing-popular {
+            background: linear-gradient(180deg, rgba(14, 116, 144, 0.25) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1.5px solid #38bdf8;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.18);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating WhatsApp Pulse */
+        .wa-pulse {
+            animation: waPulse 2.2s infinite;
+        }
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+            70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Ambient Background Glows -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#070b14]/75 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-sky-500/20">
+                    M
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-white">MyPunch</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#kelebihan" class="hover:text-sky-400 transition" data-ms="Kelebihan" data-en="Features">Kelebihan</a>
+                <a href="#portal" class="hover:text-sky-400 transition" data-ms="Portal Majikan & Pekerja" data-en="Portals">Portal Majikan & Pekerja</a>
+                <a href="#pakej" class="hover:text-sky-400 transition" data-ms="Harga Pakej" data-en="Pricing">Harga Pakej</a>
+                <a href="#cara-mula" class="hover:text-sky-400 transition" data-ms="Cara Mula" data-en="How It Works">Cara Mula</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="toggleLang()" id="langBtn" class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
+                    🌐 EN
+                </button>
+                <a href="https://mypunchapp.azmirulazrin50.workers.dev" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-semibold hover:brightness-110 transition shadow-lg shadow-sky-500/25" data-ms="Buka Aplikasi" data-en="Launch App">
+                    Buka Aplikasi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center reveal active">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-7 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span data-ms="Sistem Kehadiran GPS & Gaji Cloud #1 Malaysia" data-en="Cloud-Based GPS Attendance & Payroll System">Sistem Kehadiran GPS & Gaji Cloud</span>
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                <span data-ms="Urus Kehadiran, Cuti & Gaji Syarikat Dalam " data-en="Manage Attendance, Leave & Payroll in ">Urus Kehadiran, Cuti & Gaji Syarikat Dalam </span>
+                <span class="gradient-text" data-ms="Satu Pautan Pintar" data-en="One Smart Link">Satu Pautan Pintar</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed" data-ms="Tinggalkan rekod kertas dan kiraan manual. Pantau kehadiran GPS masa nyata, kira OT & potongan KWSP/SOCSO/EIS secara automatik, jana slip gaji PDF, dan semak untung bersih projek klien dengan mudah." data-en="Leave paper records and manual calculations behind. Monitor real-time GPS attendance, automate OT & EPF/SOCSO/EIS deductions, generate PDF payslips, and track net client project profits effortlessly.">
+                Tinggalkan rekod kertas dan kiraan manual. Pantau kehadiran GPS masa nyata, kira OT & potongan KWSP/SOCSO/EIS secara automatik, jana slip gaji PDF, dan semak untung bersih projek klien dengan mudah.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/60147792304?text=Hi%20saya%20berminat%20dengan%20sistem%20MyPunch.%20Boleh%20terangkan%20lebih%20lanjut%3F" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 transition shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2.5">
+                    <span>💬</span>
+                    <span data-ms="WhatsApp Sekarang (014-779 2304)" data-en="WhatsApp Us (014-779 2304)">WhatsApp Sekarang (014-779 2304)</span>
+                </a>
+                <a href="https://mypunchapp.azmirulazrin50.workers.dev" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white font-semibold hover:bg-white/10 transition flex items-center justify-center gap-2" data-ms="Cuba Demo / Log Masuk →" data-en="Try Demo / Login →">
+                    Cuba Demo / Log Masuk →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Highlights -->
+    <section id="kelebihan" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4" data-ms="Kenapa Syarikat Memilih MyPunch?" data-en="Why Businesses Choose MyPunch?">Kenapa Syarikat Memilih MyPunch?</h2>
+            <p class="text-slate-400" data-ms="Direka khas untuk kelancaran operasi tapak projek, syarikat perkhidmatan, dan pengurusan pekerja pelbagai kategori." data-en="Built specifically for smooth site operations, service businesses, and managing multi-category teams.">Direka khas untuk kelancaran operasi tapak projek, syarikat perkhidmatan, dan pengurusan pekerja pelbagai kategori.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-2xl mb-5">📍</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="Had Radius GPS Multi-Tapak" data-en="Multi-Site GPS Geofencing">Had Radius GPS Multi-Tapak</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Tetapkan lokasi tapak kerja menggunakan pautan Google Maps & radius meter. Wajibkan GPS semasa Clock-In/Out untuk elak penipuan lokasi." data-en="Set job site locations using Google Maps links & meter radius. Enforce GPS during Clock-In/Out to prevent buddy punching.">Tetapkan lokasi tapak kerja menggunakan pautan Google Maps & radius meter. Wajibkan GPS semasa Clock-In/Out untuk elak penipuan lokasi.</p>
+            </div>
+
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-2xl mb-5">💰</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="Kiraan Gaji, OT & Statutori Automatik" data-en="Automated Payroll & Statutory">Kiraan Gaji, OT & Statutori Automatik</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Sokong pekerja Tetap, Kontrak & Freelance. Kiraan automatik KWSP, SOCSO/EIS, PCB, Zakat serta kadar OT Ahad & Cuti Umum." data-en="Supports Permanent, Contract & Freelance staff. Auto-calculates EPF, SOCSO/EIS, PCB, Zakat plus Sunday & Public Holiday OT rates.">Sokong pekerja Tetap, Kontrak & Freelance. Kiraan automatik KWSP, SOCSO/EIS, PCB, Zakat serta kadar OT Ahad & Cuti Umum.</p>
+            </div>
+
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-2xl mb-5">📊</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="Penyata Tuntutan & Untung Klien" data-en="Client Claims & Net Profit">Penyata Tuntutan & Untung Klien</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Bandingkan kos gaji pekerja dengan kadar bayaran klien mengikut tapak. Jana Penyata Client Claim PDF terus dari sistem." data-en="Compare labor cost against client billing rates by site. Generate professional Client Claim PDF statements straight from the app.">Bandingkan kos gaji pekerja dengan kadar bayaran klien mengikut tapak. Jana Penyata Client Claim PDF terus dari sistem.</p>
+            </div>
+
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-2xl mb-5">🏖️</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="10 Jenis Cuti + Lampiran MC" data-en="10 Leave Types + MC Proof">10 Jenis Cuti + Lampiran MC</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Pekerja mohon AL, MC, CL, MR, EL, RL, HL, MAT, PAT & UPL terus di telefon. Sokongan muat naik sijil MC (PDF/Gambar)." data-en="Staff apply for AL, MC, CL, MR, EL, RL, HL, MAT, PAT & UPL on mobile. Supports MC certificate uploads (PDF/Image).">Pekerja mohon AL, MC, CL, MR, EL, RL, HL, MAT, PAT & UPL terus di telefon. Sokongan muat naik sijil MC (PDF/Gambar).</p>
+            </div>
+
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-300 flex items-center justify-center text-2xl mb-5">🔒</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="PIN Keselamatan & Privasi Slip" data-en="Security PIN & Payslip Privacy">PIN Keselamatan & Privasi Slip</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Data setiap syarikat diasingkan dengan selamat. Slip gaji pekerja dilindungi kata laluan peribadi sebelum dimuat turun." data-en="Each company's data is safely isolated. Staff payslips are protected by a personal password before download.">Data setiap syarikat diasingkan dengan selamat. Slip gaji pekerja dilindungi kata laluan peribadi sebelum dimuat turun.</p>
+            </div>
+
+            <div class="p-7 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center text-2xl mb-5">🌐</div>
+                <h3 class="font-bold text-lg text-white mb-2" data-ms="Dwibahasa & Tanpa Install App" data-en="Bilingual & Zero Install">Dwibahasa & Tanpa Install App</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-ms="Buka terus melalui pelayar web di telefon atau komputer tanpa perlu muat turun dari App Store / Play Store." data-en="Opens straight in any phone or desktop browser—no App Store or Play Store download required.">Buka terus melalui pelayar web di telefon atau komputer tanpa perlu muat turun dari App Store / Play Store.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Portals Comparison -->
+    <section id="portal" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4" data-ms="Dua Portal Berbeza, Satu Ekosistem Kemas" data-en="Two Dedicated Portals, One Ecosystem">Dua Portal Berbeza, Satu Ekosistem Kemas</h2>
+            <p class="text-slate-400" data-ms="Pengurusan majikan kekal terkawal manakala paparan pekerja dibuat ringkas dan mudah difahami." data-en="Employer controls stay comprehensive while the staff view remains clean and intuitive.">Pengurusan majikan kekal terkawal manakala paparan pekerja dibuat ringkas dan mudah difahami.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="p-8 rounded-3xl glass-card reveal">
+                <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold mb-4" data-ms="MOD BOS / MAJIKAN" data-en="EMPLOYER / BOSS MODE">MOD BOS / MAJIKAN</span>
+                <h3 class="text-2xl font-bold text-white mb-5" data-ms="Kawalan Penuh Syarikat" data-en="Full Company Control">Kawalan Penuh Syarikat</h3>
+                <ul class="space-y-3.5 text-slate-300 text-sm">
+                    <li class="flex items-start gap-3"><span class="text-sky-400 font-bold">✓</span><span data-ms="Papan pemuka masa nyata: Pekerja Aktif, Hadir Hari Ini, Jumlah Gaji & Untung Bersih." data-en="Real-time dashboard: Active Staff, Present Today, Total Payroll & Net Profit.">Papan pemuka masa nyata: Pekerja Aktif, Hadir Hari Ini, Jumlah Gaji & Untung Bersih.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-sky-400 font-bold">✓</span><span data-ms="Tetapan jadual kerja (5, 6, atau 7 hari), hari off khas & tarikh cut-off gaji." data-en="Custom work weeks (5, 6, or 7 days), individual off days & payroll cut-off dates.">Tetapan jadual kerja (5, 6, atau 7 hari), hari off khas & tarikh cut-off gaji.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-sky-400 font-bold">✓</span><span data-ms="Rekod kehadiran manual / suntingan segera jika berlaku kesilapan punch." data-en="Manual attendance entry & instant edits for missed punches.">Rekod kehadiran manual / suntingan segera jika berlaku kesilapan punch.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-sky-400 font-bold">✓</span><span data-ms="Kelulusan cuti berpusat beserta semakan dokumen bukti MC pekerja." data-en="Centralized leave approval with MC attachment preview.">Kelulusan cuti berpusat beserta semakan dokumen bukti MC pekerja.</span></li>
+                </ul>
+            </div>
+
+            <div class="p-8 rounded-3xl glass-card reveal">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4" data-ms="PORTAL PEKERJA" data-en="WORKER PORTAL">PORTAL PEKERJA</span>
+                <h3 class="text-2xl font-bold text-white mb-5" data-ms="Mudah & Laju Di Telefon" data-en="Fast & Simple on Mobile">Mudah & Laju Di Telefon</h3>
+                <ul class="space-y-3.5 text-slate-300 text-sm">
+                    <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span><span data-ms="Pilih nama, masukkan PIN keselamatan & pilih tapak projek untuk Clock-In/Out." data-en="Select name, enter security PIN & pick job site to Clock-In/Out.">Pilih nama, masukkan PIN keselamatan & pilih tapak projek untuk Clock-In/Out.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span><span data-ms="Semakan status GPS langsung sebelum pengesahan kehadiran direkodkan." data-en="Live GPS status verification before attendance is logged.">Semakan status GPS langsung sebelum pengesahan kehadiran direkodkan.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span><span data-ms="Semak dan muat turun Slip Gaji PDF bulanan sendiri dengan kata laluan." data-en="View and download monthly PDF payslips secured with a personal password.">Semak dan muat turun Slip Gaji PDF bulanan sendiri dengan kata laluan.</span></li>
+                    <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span><span data-ms="Mohon cuti terus dari telefon & muat naik gambar/PDF sijil sakit (MC)." data-en="Apply for leave straight from mobile & attach MC photo/PDF proof.">Mohon cuti terus dari telefon & muat naik gambar/PDF sijil sakit (MC).</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section (Exact from User's Screenshot) -->
+    <section id="pakej" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <span class="text-sky-400 text-xs font-bold tracking-widest uppercase mb-2 block" data-ms="HARGA PAKEJ RASMI" data-en="OFFICIAL PRICING">HARGA PAKEJ RASMI</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4" data-ms="Pilih Pakej Langganan MyPunch" data-en="Choose Your MyPunch Package">Pilih Pakej Langganan MyPunch</h2>
+            <p class="text-slate-400" data-ms="Fungsi di dalam aplikasi MyPunch akan dibuka berdasarkan pakej yang anda langgan." data-en="Features inside MyPunch are unlocked based on your chosen subscription tier.">Fungsi di dalam aplikasi MyPunch akan dibuka berdasarkan pakej yang anda langgan.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 max-w-6xl mx-auto items-stretch">
+            <!-- BASIC -->
+            <div class="p-8 rounded-3xl glass-card flex flex-col justify-between reveal">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">MyPunch BASIC</h3>
+                    </div>
+                    <div class="text-4xl font-extrabold text-sky-400 mb-2">RM 699.00</div>
+                    <p class="text-sky-300 font-semibold text-sm mb-5" data-ms="Maks 15 pekerja • Maks 1 tapak" data-en="Max 15 staff • Max 1 site">Maks 15 pekerja • Maks 1 tapak</p>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8" data-ms="Maks 15 pekerja • 1 tapak GPS • Gaji harian/Freelance & Slip Gaji asas." data-en="Max 15 staff • 1 GPS site • Daily/Freelance pay & basic Payslips.">
+                        Maks 15 pekerja • 1 tapak GPS • Gaji harian/Freelance & Slip Gaji asas.
+                    </p>
+                </div>
+                <a href="https://wa.me/60147792304?text=Hi%2C%20saya%20nak%20langgan%20MyPunch%20BASIC%20(RM%20699.00)." target="_blank" class="w-full py-3.5 text-center rounded-xl border border-sky-400/40 bg-sky-500/10 text-sky-300 font-bold text-sm hover:bg-sky-500 hover:text-slate-950 transition" data-ms="Pilih Pakej Basic →" data-en="Choose Basic →">
+                    Pilih Pakej Basic →
+                </a>
+            </div>
+
+            <!-- INTERMEDIATE -->
+            <div class="p-8 rounded-3xl pricing-popular flex flex-col justify-between transform md:-translate-y-4 reveal relative">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">MyPunch INTERMEDIATE</h3>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold tracking-wide" data-ms="POPULAR" data-en="POPULAR">POPULAR</span>
+                    </div>
+                    <div class="text-4xl font-extrabold text-sky-300 mb-2">RM 999.00</div>
+                    <p class="text-emerald-300 font-semibold text-sm mb-5" data-ms="Maks 40 pekerja • Maks 5 tapak" data-en="Max 40 staff • Max 5 sites">Maks 40 pekerja • Maks 5 tapak</p>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-8" data-ms="Maks 40 pekerja • Sehingga 5 tapak • Permanent/Contract/Freelance, Cuti AL/MC & EPF." data-en="Max 40 staff • Up to 5 sites • Permanent/Contract/Freelance, AL/MC Leave & EPF.">
+                        Maks 40 pekerja • Sehingga 5 tapak • Permanent/Contract/Freelance, Cuti AL/MC & EPF.
+                    </p>
+                </div>
+                <a href="https://wa.me/60147792304?text=Hi%2C%20saya%20nak%20langgan%20MyPunch%20INTERMEDIATE%20(RM%20999.00)." target="_blank" class="w-full py-3.5 text-center rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm hover:brightness-110 transition shadow-lg shadow-sky-500/30" data-ms="Pilih Pakej Intermediate →" data-en="Choose Intermediate →">
+                    Pilih Pakej Intermediate →
+                </a>
+            </div>
+
+            <!-- ADVANCED -->
+            <div class="p-8 rounded-3xl glass-card flex flex-col justify-between reveal">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">MyPunch ADVANCED</h3>
+                    </div>
+                    <div class="text-4xl font-extrabold text-sky-400 mb-2">RM 1499.00</div>
+                    <p class="text-indigo-300 font-semibold text-sm mb-5" data-ms="Tanpa Had • Tapak Tanpa Had" data-en="Unlimited Staff • Unlimited Sites">Tanpa Had • Tapak Tanpa Had</p>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8" data-ms="Pekerja & Tapak tanpa had • Potongan EPF/SOCSO/EIS penuh • Penyata Client Claim." data-en="Unlimited Staff & Sites • Full EPF/SOCSO/EIS deductions • Client Claim Statements.">
+                        Pekerja & Tapak tanpa had • Potongan EPF/SOCSO/EIS penuh • Penyata Client Claim.
+                    </p>
+                </div>
+                <a href="https://wa.me/60147792304?text=Hi%2C%20saya%20nak%20langgan%20MyPunch%20ADVANCED%20(RM%201499.00)." target="_blank" class="w-full py-3.5 text-center rounded-xl border border-indigo-400/40 bg-indigo-500/10 text-indigo-300 font-bold text-sm hover:bg-indigo-500 hover:text-white transition" data-ms="Pilih Pakej Advanced →" data-en="Choose Advanced →">
+                    Pilih Pakej Advanced →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Start -->
+    <section id="cara-mula" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-white mb-14 reveal" data-ms="3 Langkah Mudah Untuk Mula" data-en="3 Simple Steps to Get Started">3 Langkah Mudah Untuk Mula</h2>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="p-6 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-xl flex items-center justify-center mx-auto mb-4">1</div>
+                <h3 class="font-bold text-white mb-2" data-ms="Pilih Pakej & WhatsApp" data-en="Pick Plan & WhatsApp">Pilih Pakej & WhatsApp</h3>
+                <p class="text-sm text-slate-400" data-ms="Pilih pakej pilihan anda dan hubungi kami di WhatsApp untuk menerima Kod Aktivasi." data-en="Select your preferred package and message us on WhatsApp to get your Activation Code.">Pilih pakej pilihan anda dan hubungi kami di WhatsApp untuk menerima Kod Aktivasi.</p>
+            </div>
+            <div class="p-6 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xl flex items-center justify-center mx-auto mb-4">2</div>
+                <h3 class="font-bold text-white mb-2" data-ms="Tetapkan Tapak & Pekerja" data-en="Setup Sites & Staff">Tetapkan Tapak & Pekerja</h3>
+                <p class="text-sm text-slate-400" data-ms="Masukkan koordinat GPS tapak projek, waktu kerja, kadar gaji, serta senarai pekerja." data-en="Add job site GPS coordinates, working hours, pay rates, and register your staff.">Masukkan koordinat GPS tapak projek, waktu kerja, kadar gaji, serta senarai pekerja.</p>
+            </div>
+            <div class="p-6 rounded-3xl glass-card reveal">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-extrabold text-xl flex items-center justify-center mx-auto mb-4">3</div>
+                <h3 class="font-bold text-white mb-2" data-ms="Kongsi Pautan Pekerja" data-en="Share Worker Link">Kongsi Pautan Pekerja</h3>
+                <p class="text-sm text-slate-400" data-ms="Hantar satu pautan kepada pekerja untuk mula Clock-In/Out & urus cuti serta-merta." data-en="Send one link to staff to start clocking in & managing leave immediately.">Hantar satu pautan kepada pekerja untuk mula Clock-In/Out & urus cuti serta-merta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2 font-bold text-white">
+                <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 text-slate-950 text-xs flex items-center justify-center font-extrabold">M</div>
+                <span>MyPunch</span>
+            </div>
+            <p>© 2026 MyPunch. <span data-ms="Sistem Kehadiran & Pengurusan Gaji." data-en="Attendance & Payroll Management System.">Sistem Kehadiran & Pengurusan Gaji.</span></p>
+            <a href="https://wa.me/60147792304" target="_blank" class="text-emerald-400 hover:underline font-medium">WhatsApp: 014-779 2304</a>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/60147792304?text=Hi%20saya%20berminat%20dengan%20MyPunch." target="_blank" title="WhatsApp 014-779 2304" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-2xl shadow-2xl wa-pulse hover:scale-110 transition">
+        💬
+    </a>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'ms';
+        function toggleLang() {
+            currentLang = currentLang === 'ms' ? 'en' : 'ms';
+            document.getElementById('langBtn').textContent = currentLang === 'ms' ? '🌐 EN' : '🌐 BM';
+            document.querySelectorAll('[data-ms]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
